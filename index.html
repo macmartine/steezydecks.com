@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steezy Decks — Join The Waiting List</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #FAFAFA;
+            color: #1A1A1A;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(250, 250, 250, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #E5E5E5;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+            color: #1A1A1A;
+        }
+
+        .logo-emoji {
+            margin-right: 8px;
+        }
+
+        nav {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        nav a {
+            color: #1A1A1A;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: #3d7f2b;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::before {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: #3d7f2b;
+        }
+
+        .cta-nav {
+            background: #3d7f2b;
+            color: #FFFFFF;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .cta-nav:hover {
+            background: #2d5f1f;
+            transform: scale(1.05);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 40px;
+            background: linear-gradient(135deg, #FAFAFA 0%, #F5F5F5 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 5%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(61, 127, 43, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 10%;
+            right: 5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(61, 127, 43, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-tag {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #3d7f2b;
+            margin-bottom: 20px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(56px, 9vw, 120px);
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: 24px;
+            color: #1A1A1A;
+            animation: fadeInDown 0.8s ease 0.1s both;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: #3d7f2b;
+        }
+
+        .hero .subtitle {
+            font-size: 20px;
+            color: #555;
+            margin-bottom: 60px;
+            line-height: 1.7;
+            font-weight: 500;
+            animation: fadeInDown 0.8s ease 0.2s both;
+        }
+
+        .hero .subtitle em {
+            font-style: italic;
+            color: #3d7f2b;
+            font-weight: 700;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Waiting List Form */
+        .waitlist-form {
+            max-width: 500px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            animation: fadeInDown 0.8s ease 0.3s both;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .waitlist-form input {
+            padding: 16px 20px;
+            border: 2px solid #E5E5E5;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 15px;
+            background: #FFFFFF;
+            color: #1A1A1A;
+            transition: all 0.3s ease;
+        }
+
+        .waitlist-form input::placeholder {
+            color: #999;
+        }
+
+        .waitlist-form input:focus {
+            outline: none;
+            border-color: #3d7f2b;
+            box-shadow: 0 0 0 3px rgba(61, 127, 43, 0.1);
+        }
+
+        .btn-primary {
+            background: #3d7f2b;
+            color: #FFFFFF;
+            padding: 16px 48px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #2d5f1f;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(61, 127, 43, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .form-note {
+            font-size: 13px;
+            color: #999;
+            text-align: center;
+        }
+
+        .success-message {
+            display: none;
+            background: #E8F5E9;
+            color: #2d5f1f;
+            padding: 16px 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            margin-top: 16px;
+        }
+
+        /* Why Section */
+        .why-section {
+            padding: 140px 40px;
+            background: #FFFFFF;
+        }
+
+        .section-title {
+            font-size: clamp(40px, 6vw, 80px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 80px;
+            text-align: center;
+            color: #1A1A1A;
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: #3d7f2b;
+        }
+
+        .why-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .why-card {
+            background: #FAFAFA;
+            padding: 48px 40px;
+            border-radius: 12px;
+            border: 1px solid #E5E5E5;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .why-card:hover {
+            border-color: #3d7f2b;
+            background: #FFFFFF;
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(61, 127, 43, 0.1);
+        }
+
+        .why-card-number {
+            font-size: 48px;
+            font-weight: 900;
+            color: #3d7f2b;
+            margin-bottom: 16px;
+            opacity: 0.8;
+        }
+
+        .why-card h3 {
+            font-size: 22px;
+            font-weight: 900;
+            margin-bottom: 16px;
+            color: #1A1A1A;
+        }
+
+        .why-card p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* Tricks Section */
+        .tricks-section {
+            padding: 140px 40px;
+            background: #3d7f2b;
+            color: #FFFFFF;
+        }
+
+        .tricks-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 80px;
+        }
+
+        .tricks-intro h2 {
+            font-size: clamp(40px, 6vw, 80px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 32px;
+        }
+
+        .tricks-intro h2 em {
+            font-style: italic;
+        }
+
+        .tricks-intro p {
+            font-size: 18px;
+            margin-bottom: 24px;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        .tricks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .trick-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .trick-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .trick-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .trick-card h3 {
+            font-size: 20px;
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+
+        .trick-card p {
+            font-size: 15px;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            padding: 140px 40px;
+            background: #FFFFFF;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto 80px;
+        }
+
+        .testimonial {
+            background: #FAFAFA;
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid #E5E5E5;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial:hover {
+            border-color: #3d7f2b;
+            transform: translateY(-4px);
+        }
+
+        .testimonial-quote {
+            font-size: 24px;
+            color: #3d7f2b;
+            margin-bottom: 16px;
+            opacity: 0.6;
+        }
+
+        .testimonial p {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.7;
+            color: #1A1A1A;
+        }
+
+        .testimonial-author {
+            color: #999;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .testimonials-cta {
+            text-align: center;
+        }
+
+        /* FAQ */
+        .faq-section {
+            padding: 140px 40px;
+            background: #FAFAFA;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            padding: 0;
+        }
+
+        .faq-item h3 {
+            font-size: 18px;
+            font-weight: 900;
+            margin-bottom: 12px;
+            color: #1A1A1A;
+            letter-spacing: 0.5px;
+        }
+
+        .faq-item p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            padding: 140px 40px;
+            background: linear-gradient(135deg, #3d7f2b 0%, #2d5f1f 100%);
+            color: #FFFFFF;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: clamp(48px, 7vw, 96px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 32px;
+        }
+
+        .final-cta .subtitle-text {
+            font-size: 20px;
+            margin-bottom: 48px;
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+
+        .final-cta .waitlist-form {
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .final-cta .waitlist-form input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #FFFFFF;
+        }
+
+        .final-cta .waitlist-form input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .final-cta .waitlist-form input:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+        }
+
+        .final-cta .btn-primary {
+            background: #FFFFFF;
+            color: #3d7f2b;
+        }
+
+        .final-cta .btn-primary:hover {
+            background: #F0F0F0;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .final-cta .form-note {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Footer */
+        footer {
+            background: #1A1A1A;
+            color: #888;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+
+        .footer-links a {
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #3d7f2b;
+        }
+
+        footer p {
+            color: #555;
+            font-size: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 16px 20px;
+            }
+
+            nav {
+                gap: 20px;
+            }
+
+            nav a {
+                font-size: 11px;
+            }
+
+            .hero {
+                padding: 80px 20px;
+            }
+
+            .why-section, .tricks-section, .testimonials-section, .faq-section, .final-cta {
+                padding: 100px 20px;
+            }
+
+            .section-title {
+                margin-bottom: 60px;
+            }
+
+            .why-cards {
+                gap: 20px;
+            }
+
+            .tricks-grid {
+                gap: 20px;
+            }
+
+            .waitlist-form {
+                animation: none;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo"><span class="logo-emoji">🛹</span> STEEZY</div>
+        <nav>
+            <a href="#why">Why Us</a>
+            <a href="#faq">FAQ</a>
+            <a href="#waitlist" class="cta-nav">Join Waitlist</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tag">Coming Soon</div>
+            <h1>The Fingerboard <em>Revolution</em> Is Here.</h1>
+            <p class="subtitle">Stop collecting toys. Start <em>creating clips.</em> Steezy Decks are built for riders who take their desk sessions seriously.</p>
+            
+            <form class="waitlist-form" id="heroForm">
+                <div class="form-group">
+                    <input type="email" placeholder="your@email.com" required>
+                </div>
+                <button type="submit" class="btn-primary">Join The Waitlist</button>
+                <p class="form-note">🎁 Early access + exclusive launch pricing</p>
+                <div class="success-message">Thanks! You're on the list. Check your email.</div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Why Section -->
+    <section class="why-section" id="why">
+        <h2 class="section-title">Why Riders <em>Trust</em> Us</h2>
+        <div class="why-cards">
+            <div class="why-card">
+                <div class="why-card-number">01</div>
+                <h3>We Don't Pretend</h3>
+                <p>No marketing fluff. These aren't toys. They're tools for progression. Built with the same obsession you bring to your sessions.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-card-number">02</div>
+                <h3>Real Materials, Real Results</h3>
+                <p>Hardwood that pops. Metal that feels solid. Wheels that don't fake roll. Every component is chosen for performance, not cost-cutting.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-card-number">03</div>
+                <h3>Built By Riders, For Riders</h3>
+                <p>We fingerboard. We know what you need. From learning your first kickflip to landing consistent tre flips—we've got your back.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tricks Section -->
+    <section class="tricks-section">
+        <div class="tricks-intro">
+            <h2>What You Can <em>Land</em></h2>
+            <p>From day-one kickflips to complex flip tricks and grinds. Our decks have the pop, the concave, and the responsiveness to help you progress.</p>
+        </div>
+        <div class="tricks-grid">
+            <div class="trick-card">
+                <div class="trick-icon">🚀</div>
+                <h3>Kickflips</h3>
+                <p>That satisfying pop you've been chasing. Real hardwood delivers.</p>
+            </div>
+            <div class="trick-card">
+                <div class="trick-icon">🔄</div>
+                <h3>Tre Flips</h3>
+                <p>The ultimate flex. Our concave geometry makes rotation feel natural.</p>
+            </div>
+            <div class="trick-card">
+                <div class="trick-icon">⚡</div>
+                <h3>Grinds & Slides</h3>
+                <p>Metal trucks that are actually tuned. Precision-engineered bushings.</p>
+            </div>
+            <div class="trick-card">
+                <div class="trick-icon">🎯</div>
+                <h3>Manuals</h3>
+                <p>Balance feels right. Weight distribution is exactly where it should be.</p>
+            </div>
+            <div class="trick-card">
+                <div class="trick-icon">💨</div>
+                <h3>Shuvits</h3>
+                <p>Smooth, responsive rotation. Learn faster, progress faster.</p>
+            </div>
+            <div class="trick-card">
+                <div class="trick-icon">🎪</div>
+                <h3>Technical Lines</h3>
+                <p>String tricks together. Our decks are built for consistency.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <h2 class="section-title">The <em>Proof</em> Is In The Clips</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial">
+                <div class="testimonial-quote">"</div>
+                <p>I've owned three other brands. This is the first deck that actually got me landing consistently.</p>
+                <span class="testimonial-author">Jordan M. — Skater, Content Creator</span>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-quote">"</div>
+                <p>The graphics are so clean. I actually display this on my desk. It looks like art.</p>
+                <span class="testimonial-author">Sam K. — Designer</span>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-quote">"</div>
+                <p>Real pop. Real trucks. Real wheels. Zero plastic vibes. Worth every penny.</p>
+                <span class="testimonial-author">Alex R. — Collector</span>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-quote">"</div>
+                <p>The customer service is insane. They actually care about your setup.</p>
+                <span class="testimonial-author">Morgan T. — Community Member</span>
+            </div>
+        </div>
+        <div class="testimonials-cta">
+            <a href="#waitlist" class="btn-primary">Join The Crew</a>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
+        <h2 class="section-title">Questions? We Got <em>Answers.</em></h2>
+        <div class="faq-grid">
+            <div class="faq-item">
+                <h3>When does this launch?</h3>
+                <p>We're finalizing final production details. Join the waitlist to get early access and exclusive launch pricing when we go live.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Is this actually better than {other brand}?</h3>
+                <p>We think so. Real pop, real weight, real responsiveness. You'll feel the difference immediately.</p>
+            </div>
+            <div class="faq-item">
+                <h3>What if I'm just starting out?</h3>
+                <p>Perfect. These are easier to learn tricks on. Better feedback means faster progression.</p>
+            </div>
+            <div class="faq-item">
+                <h3>How much will they cost?</h3>
+                <p>Waitlist members get exclusive early bird pricing. Details coming soon—join to find out first.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Can I mix and match parts?</h3>
+                <p>Absolutely. All our trucks work with all our decks. Customize your exact setup.</p>
+            </div>
+            <div class="faq-item">
+                <h3>What's your return policy?</h3>
+                <p>30 days, no questions. If it's not for you, send it back. We stand behind our work.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta" id="waitlist">
+        <h2>Your Progression Starts <em>Now.</em></h2>
+        <p class="subtitle-text">Be first to know when we launch. Early access + exclusive pricing for waitlist members.</p>
+        
+        <form class="waitlist-form" id="ctaForm">
+            <div class="form-group">
+                <input type="email" placeholder="your@email.com" required>
+            </div>
+            <button type="submit" class="btn-primary">Join The Waitlist</button>
+            <p class="form-note">🎁 Early access + exclusive launch pricing</p>
+            <div class="success-message">Thanks! You're on the list. Check your email.</div>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-links">
+            <a href="#why">Why Us</a>
+            <a href="#faq">FAQ</a>
+            <a href="mailto:hello@steezydecks.com">Contact</a>
+        </div>
+        <p>© 2025 SteezyDecks. Fingerboards for riders who actually ride.</p>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Form submission
+        const forms = document.querySelectorAll('.waitlist-form');
+        forms.forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const email = form.querySelector('input[type="email"]').value;
+                const submitBtn = form.querySelector('button');
+                const successMsg = form.querySelector('.success-message');
+                
+                // Store email (in production, send to server)
+                console.log('Waitlist signup:', email);
+                
+                // Show success
+                submitBtn.disabled = true;
+                submitBtn.textContent = '✓ Added to Waitlist';
+                successMsg.style.display = 'block';
+                
+                // Reset after 3 seconds
+                setTimeout(() => {
+                    form.reset();
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Join The Waitlist';
+                    successMsg.style.display = 'none';
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>
