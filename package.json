@@ -1,0 +1,15 @@
+{
+  "name": "steezydecks",
+  "version": "1.0.0",
+  "description": "Steezy Decks - Premium Fingerboards",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "wrangler": "^4.50.0",
+    "@cloudflare/workers-types": "^4.20231121.0"
+  }
+}

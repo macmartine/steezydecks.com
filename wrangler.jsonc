@@ -1,0 +1,11 @@
+{
+  "name": "steezydecks",
+  "type": "javascript",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-11-23",
+  "env": {
+    "production": {
+      "name": "steezydecks-prod"
+    }
+  }
+}
